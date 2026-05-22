@@ -10,7 +10,8 @@ const seed = async ({ plantsData, logsData, imagesData }) => {
     CREATE TABLE plants (
     plant_id SERIAL PRIMARY KEY,
     species VARCHAR NOT NULL,
-    coordinates VARCHAR NOT NULL,
+    latitude VARCHAR NOT NULL,
+    longitude VARCHAR NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 )`);
 
@@ -31,12 +32,12 @@ const seed = async ({ plantsData, logsData, imagesData }) => {
 )`);
 
   const formattedPlants = plantsData.map((plant) => {
-    return [plant.species, plant.coordinates, plant.created_at];
+    return [plant.species, plant.latitude, plant.longitude, plant.created_at];
   });
 
   const plantsQueryStr = format(
     `INSERT INTO plants
-    (species, coordinates, created_at)
+    (species, latitude, longitude, created_at)
     VALUES %L
     RETURNING *;`,
     formattedPlants,
