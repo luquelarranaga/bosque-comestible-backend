@@ -64,31 +64,31 @@ describe("seed plants table", () => {
       });
   });
 
-  test("plants table has latitude column of varying character", () => {
+  test("plants table has latitude column as double precision", () => {
     return db
       .query(
-        `SELECT column_name, data_type, character_maximum_length
+        `SELECT column_name, data_type
             FROM information_schema.columns
             WHERE table_name = 'plants'
             AND column_name = 'latitude';`,
       )
       .then(({ rows: [column] }) => {
         expect(column.column_name).toBe("latitude");
-        expect(column.data_type).toBe("character varying");
+        expect(column.data_type).toBe("double precision");
       });
   });
 
-  test("plants table has longitude column of varying character", () => {
+  test("plants table has longitude column as double precision", () => {
     return db
       .query(
-        `SELECT column_name, data_type, character_maximum_length
+        `SELECT column_name, data_type
             FROM information_schema.columns
             WHERE table_name = 'plants'
             AND column_name = 'longitude';`,
       )
       .then(({ rows: [column] }) => {
         expect(column.column_name).toBe("longitude");
-        expect(column.data_type).toBe("character varying");
+        expect(column.data_type).toBe("double precision");
       });
   });
 

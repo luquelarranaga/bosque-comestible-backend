@@ -25,8 +25,8 @@ describe("/api/plants/", () => {
       const { plants } = body;
       plants.forEach((plant) => {
         expect(typeof plant.species).toBe("string");
-        expect(typeof plant.latitude).toBe("string");
-        expect(typeof plant.longitude).toBe("string");
+        expect(typeof plant.latitude).toBe("number");
+        expect(typeof plant.longitude).toBe("number");
         expect(typeof plant.created_at).toBe("string");
       });
     });
@@ -74,8 +74,8 @@ describe("/api/plants/", () => {
         .post("/api/plants/")
         .send({
           species: "lavender",
-          latitude: "51.5474",
-          longitude: "-0.1300",
+          latitude: 51.5474,
+          longitude: -0.13,
           created_at: new Date(),
           log_date: new Date(),
           body: "planted today",
@@ -98,8 +98,8 @@ describe("/api/plants/", () => {
         .post("/api/plants/")
         .send({
           species: "lavender",
-          latitude: "51.5474",
-          longitude: "-0.1300",
+          latitude: 51.5474,
+          longitude: -0.13,
           created_at: new Date(),
           log_date: new Date(),
           body: "planted today",
@@ -113,8 +113,8 @@ describe("/api/plants/", () => {
       const { newPlant } = body;
 
       expect(typeof newPlant.plant.species).toBe("string");
-      expect(typeof newPlant.plant.latitude).toBe("string");
-      expect(typeof newPlant.plant.longitude).toBe("string");
+      expect(typeof newPlant.plant.latitude).toBe("number");
+      expect(typeof newPlant.plant.longitude).toBe("number");
       expect(typeof newPlant.plant.created_at).toBe("string");
       expect(typeof newPlant.log.log_date).toBe("string");
       expect(typeof newPlant.log.body).toBe("string");
@@ -172,8 +172,8 @@ describe("/api/plants/locations", () => {
       const { locations } = body;
       locations.forEach((location) => {
         expect(Object.keys(location).sort()).toEqual(["latitude", "longitude"]);
-        expect(typeof location.latitude).toBe("string");
-        expect(typeof location.longitude).toBe("string");
+        expect(typeof location.latitude).toBe("number");
+        expect(typeof location.longitude).toBe("number");
       });
     });
   });
@@ -204,8 +204,8 @@ describe("/api/plants/:plant_id", () => {
       const { plant } = body;
 
       expect(typeof plant.species).toBe("string");
-      expect(typeof plant.latitude).toBe("string");
-      expect(typeof plant.longitude).toBe("string");
+      expect(typeof plant.latitude).toBe("number");
+      expect(typeof plant.longitude).toBe("number");
       expect(typeof plant.created_at).toBe("string");
     });
   });
@@ -233,8 +233,8 @@ describe("/api/plants/:plant_id", () => {
         .expect(200);
       const { plant } = body;
       expect(typeof plant.species).toBe("string");
-      expect(typeof plant.latitude).toBe("string");
-      expect(typeof plant.longitude).toBe("string");
+      expect(typeof plant.latitude).toBe("number");
+      expect(typeof plant.longitude).toBe("number");
       expect(typeof plant.created_at).toBe("string");
     });
 
@@ -251,8 +251,8 @@ describe("/api/plants/:plant_id", () => {
     test("when multiple fields are updated, the updated fields reflect the sent data", async () => {
       const updatedData = {
         species: "olive tree",
-        latitude: "51.5081",
-        longitude: "-0.0759",
+        latitude: 51.5081,
+        longitude: -0.0759,
       };
       const { body } = await request(app)
         .patch("/api/plants/3")

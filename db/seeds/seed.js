@@ -10,8 +10,8 @@ const seed = async ({ plantsData, logsData, imagesData }) => {
     CREATE TABLE plants (
     plant_id SERIAL PRIMARY KEY,
     species VARCHAR NOT NULL,
-    latitude VARCHAR NOT NULL,
-    longitude VARCHAR NOT NULL,
+    latitude DOUBLE PRECISION NOT NULL,
+    longitude DOUBLE PRECISION NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 )`);
 
