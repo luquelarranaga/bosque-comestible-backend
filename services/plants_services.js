@@ -1,4 +1,5 @@
 const {
+  fetchAllLocations,
   fetchAllPlants,
   insertPlant,
   fetchPlant,
@@ -14,6 +15,10 @@ const InvalidInputError = require("../errors/InvalidInputError");
 const doesSpeciesExist = require("../utils/doesSpeciesExist");
 const NotFoundError = require("../errors/NotFoundError");
 const doesItemExist = require("../utils/doesItemExist");
+
+const serviceAllLocations = async () => {
+  return await fetchAllLocations();
+};
 
 const serviceAllPlants = async (query) => {
   let { species = null } = query;
@@ -122,6 +127,7 @@ const servicePostLog = async (newLog) => {
 };
 
 module.exports = {
+  serviceAllLocations,
   serviceAllPlants,
   servicePostPlant,
   serviceGetPlant,

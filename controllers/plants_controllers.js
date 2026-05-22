@@ -1,5 +1,6 @@
 const { get } = require("../app");
 const {
+  serviceAllLocations,
   serviceAllPlants,
   servicePostPlant,
   serviceGetPlant,
@@ -10,6 +11,15 @@ const {
   serviceGetLogs,
   servicePostLog,
 } = require("../services/plants_services");
+
+const getLocations = async (req, res, next) => {
+  try {
+    const locations = await serviceAllLocations();
+    return res.status(200).send({ locations });
+  } catch (err) {
+    next(err);
+  }
+};
 
 const getAllPlants = async (req, res, next) => {
   const query = req.query;
@@ -110,6 +120,7 @@ const postLog = async (req, res, next) => {
 };
 
 module.exports = {
+  getLocations,
   getAllPlants,
   postPlant,
   getPlant,

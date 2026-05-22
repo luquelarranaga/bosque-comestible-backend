@@ -155,6 +155,42 @@ describe("/api/plants/", () => {
   });
 });
 
+describe("/api/plants/locations", () => {
+  describe("GET 200", () => {
+    test("responds with an object with a key of locations with a value of an array of objects", async () => {
+      const { body } = await request(app)
+        .get("/api/plants/locations")
+        .expect(200);
+      expect(body).toBeObject();
+      expect(body.locations).toBeArray();
+    });
+
+    test("each location object contains latitude and longitude only", async () => {
+      const { body } = await request(app)
+        .get("/api/plants/locations")
+        .expect(200);
+      const { locations } = body;
+      locations.forEach((location) => {
+        expect(Object.keys(location).sort()).toEqual(["latitude", "longitude"]);
+        expect(typeof location.latitude).toBe("string");
+        expect(typeof location.longitude).toBe("string");
+      });
+    });
+  });
+
+  describe("ERROR: INVALID METHOD 405", () => {
+    test("returns 405 status code and error message when invalid method used", async () => {
+      const methods = ["put", "patch", "post", "delete"];
+      for (const method of methods) {
+        const { body } = await request(app)
+          [method]("/api/plants/locations")
+          .expect(405);
+        expect(body.msg).toBe("Method not allowed");
+      }
+    });
+  });
+});
+
 describe("/api/plants/:plant_id", () => {
   describe("GET 200", () => {
     test("responds with a single object", async () => {

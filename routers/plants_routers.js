@@ -1,6 +1,7 @@
 const express = require("express");
 const router = express.Router();
 const {
+  getLocations,
   getAllPlants,
   postPlant,
   getPlant,
@@ -14,6 +15,11 @@ const {
 const handleInvalidMethods = require("../utils/handleInvalidMethods");
 
 router.route("/").get(getAllPlants).post(postPlant).all(handleInvalidMethods);
+
+router
+  .route("/locations")
+  .get(getLocations)
+  .all(handleInvalidMethods);
 
 router
   .route("/:plant_id")

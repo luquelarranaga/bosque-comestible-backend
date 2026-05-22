@@ -1,6 +1,14 @@
 const db = require("../db/connection");
 const format = require("pg-format");
 
+const fetchAllLocations = async () => {
+  const result = await db.query(
+    `SELECT latitude, longitude FROM plants ORDER BY species, created_at DESC`,
+  );
+  const { rows } = result;
+  return rows;
+};
+
 const fetchAllPlants = async (species) => {
   if (species) {
     const result = await db.query(
@@ -155,6 +163,7 @@ const insertLog = async (newLog) => {
 };
 
 module.exports = {
+  fetchAllLocations,
   fetchAllPlants,
   insertPlant,
   fetchPlant,
