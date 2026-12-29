@@ -3,12 +3,18 @@ const plantsRouter = require("./routers/plants_routers");
 const imagesRouter = require("./routers/images_routers");
 const logsRouter = require("./routers/logs_routers");
 const cors = require("cors");
+const requirePassword = require("./middleware/requirePassword");
 const InvalidInputError = require("./errors/InvalidInputError");
 const NotFoundError = require("./errors/NotFoundError");
 
 const app = express();
 app.use(cors());
+app.use(requirePassword);
 app.use(express.json());
+
+app.get("/api/login", (req, res) => {
+  res.status(204).send();
+});
 
 app.use("/api/plants", plantsRouter);
 

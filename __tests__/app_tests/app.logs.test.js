@@ -1,7 +1,7 @@
 const db = require("../../db/connection");
 const data = require("../../db/data/test-data/index");
 const seed = require("../../db/seeds/seed");
-const request = require("supertest");
+const request = require("../../test-utils/authedRequest");
 const app = require("../../app");
 
 beforeEach(() => {
