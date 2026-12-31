@@ -11,6 +11,7 @@ const {
   insertLog,
 } = require("../models/plants_models");
 const isSpeciesValid = require("../utils/isSpeciesValid");
+const isPlantTypeValid = require("../utils/isPlantTypeValid");
 const InvalidInputError = require("../errors/InvalidInputError");
 const doesSpeciesExist = require("../utils/doesSpeciesExist");
 const NotFoundError = require("../errors/NotFoundError");
@@ -37,6 +38,10 @@ const serviceAllPlants = async (query) => {
 };
 
 const servicePostPlant = async (newPlant) => {
+  if (!isPlantTypeValid(newPlant.plant_type)) {
+    throw new InvalidInputError("Invalid plant type");
+  }
+
   const plant = await insertPlant(newPlant);
   return plant;
 };
@@ -60,6 +65,10 @@ const servicePatchPlant = async (plant_id, updatedInfo) => {
   const regex = /\d/;
   if (regex.test(plant_id) === false) {
     throw new InvalidInputError("Invalid plant id");
+  }
+
+  if (!isPlantTypeValid(updatedInfo.plant_type)) {
+    throw new InvalidInputError("Invalid plant type");
   }
 
   const isPlantFound = await doesItemExist(plant_id, "plant_id", "plants");

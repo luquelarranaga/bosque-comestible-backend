@@ -93,6 +93,11 @@ All endpoints are prefixed with `/api`. Full interactive documentation is availa
 | GET    | `/api/plants/:plant_id/logs`          | Get a all logs for a given plant ID                                              |
 | POST | `/api/plants/:plant_id/logs` | Post a new log to a plant |
 
+#### Plant type
+Each plant has an optional `plant_type` of `"tree"`, `"shrub"` or `"herb"`, which decides how it looks in the 3D land. It is accepted by `POST /api/plants` and `PATCH /api/plants/:plant_id`; any other value results in a 400 error.
+
+Databases created before this field existed need `db/migrations/001_add_plant_type.sql` to be run once, **before** deploying this version.
+
 #### Query Parameters for `GET /api/plants`
 Parameter `species` only accepts species that already exist in your plant database. Invalid characters such as numerical digits or non-word characters (e.g. "*!?<") will result in a 400 error. 
 
