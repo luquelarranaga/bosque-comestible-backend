@@ -39,6 +39,9 @@ const insertPlant = async (newPlant) => {
     image_date,
     img_url,
   } = newPlant;
+  // The description and the photos are optional.
+  const hasBody = Boolean(body?.trim());
+  const imageUrls = img_url ?? [];
 
   const client = await db.connect();
 
@@ -53,13 +56,15 @@ const insertPlant = async (newPlant) => {
     const createdPlant = plantResult.rows[0];
     const newPlantId = createdPlant.plant_id;
 
-    const logResult = await client.query(
-      `INSERT INTO logs (plant_id, body, log_date) 
-       VALUES ($1, $2, $3) RETURNING *`,
-      [newPlantId, body, log_date],
-    );
+    const logResult = hasBody
+      ? await client.query(
+          `INSERT INTO logs (plant_id, body, log_date) 
+           VALUES ($1, $2, $3) RETURNING *`,
+          [newPlantId, body, log_date],
+        )
+      : null;
 
-    const imageQueries = img_url.map((url) => {
+    const imageQueries = imageUrls.map((url) => {
       return client.query(
         `INSERT INTO images (plant_id, img_url, image_date) 
            VALUES ($1, $2, $3) RETURNING *`,
@@ -71,7 +76,7 @@ const insertPlant = async (newPlant) => {
     await client.query("COMMIT");
     return {
       plant: createdPlant,
-      log: logResult.rows[0],
+      log: logResult?.rows[0] ?? null,
       images: imageResult.map((res) => res.rows[0]),
     };
   } catch (err) {
