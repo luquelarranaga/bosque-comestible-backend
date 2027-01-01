@@ -12,6 +12,7 @@ const seed = async ({ plantsData, logsData, imagesData }) => {
     species VARCHAR NOT NULL,
     latitude DOUBLE PRECISION NOT NULL,
     longitude DOUBLE PRECISION NOT NULL,
+    plant_type VARCHAR CHECK (plant_type IN ('tree', 'shrub', 'herb')),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 )`);
 
@@ -32,12 +33,18 @@ const seed = async ({ plantsData, logsData, imagesData }) => {
 )`);
 
   const formattedPlants = plantsData.map((plant) => {
-    return [plant.species, plant.latitude, plant.longitude, plant.created_at];
+    return [
+      plant.species,
+      plant.latitude,
+      plant.longitude,
+      plant.plant_type,
+      plant.created_at,
+    ];
   });
 
   const plantsQueryStr = format(
     `INSERT INTO plants
-    (species, latitude, longitude, created_at)
+    (species, latitude, longitude, plant_type, created_at)
     VALUES %L
     RETURNING *;`,
     formattedPlants,

@@ -32,6 +32,7 @@ const insertPlant = async (newPlant) => {
     species,
     latitude,
     longitude,
+    plant_type,
     created_at,
     log_date,
     body,
@@ -45,9 +46,9 @@ const insertPlant = async (newPlant) => {
     await client.query("BEGIN");
 
     const plantResult = await client.query(
-      `INSERT INTO plants (species, latitude, longitude, created_at) 
-       VALUES ($1, $2, $3, $4) RETURNING *`,
-      [species, latitude, longitude, created_at],
+      `INSERT INTO plants (species, latitude, longitude, plant_type, created_at) 
+       VALUES ($1, $2, $3, $4, $5) RETURNING *`,
+      [species, latitude, longitude, plant_type, created_at],
     );
     const createdPlant = plantResult.rows[0];
     const newPlantId = createdPlant.plant_id;
