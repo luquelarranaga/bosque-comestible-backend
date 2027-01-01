@@ -124,6 +124,57 @@ describe("/api/plants/", () => {
         expect(typeof image.img_url).toBe("string");
       });
     });
+
+    describe("without photos or a description", () => {
+      const plantOnly = {
+        species: "lavender",
+        latitude: 51.5474,
+        longitude: -0.13,
+        created_at: new Date(),
+        log_date: new Date(),
+        image_date: new Date(),
+      };
+      const photo = "https://example.com/lavender.jpg";
+
+      test.each([
+        ["both are left out", {}],
+        ["both are empty", { body: "", img_url: [] }],
+        ["the description is only spaces", { body: "  \n", img_url: [] }],
+      ])("saves the plant alone when %s", async (_, extra) => {
+        const { body } = await request(app)
+          .post("/api/plants/")
+          .send({ ...plantOnly, ...extra })
+          .expect(201);
+        const { plant, log, images } = body.newPlant;
+        expect(plant.species).toBe("lavender");
+        expect(log).toBeNull();
+        expect(images).toEqual([]);
+
+        const url = `/api/plants/${plant.plant_id}`;
+        const savedLogs = await request(app).get(`${url}/logs`).expect(200);
+        const savedImages = await request(app).get(`${url}/images`).expect(200);
+        expect(savedLogs.body.logs).toEqual([]);
+        expect(savedImages.body.images).toEqual([]);
+      });
+
+      test("saves a description without photos", async () => {
+        const { body } = await request(app)
+          .post("/api/plants/")
+          .send({ ...plantOnly, body: "planted today", img_url: [] })
+          .expect(201);
+        expect(body.newPlant.log.body).toBe("planted today");
+        expect(body.newPlant.images).toEqual([]);
+      });
+
+      test("saves photos without a description", async () => {
+        const { body } = await request(app)
+          .post("/api/plants/")
+          .send({ ...plantOnly, body: "", img_url: [photo] })
+          .expect(201);
+        expect(body.newPlant.log).toBeNull();
+        expect(body.newPlant.images[0].img_url).toBe(photo);
+      });
+    });
   });
 
   describe("ERROR: INVALID METHOD 405", () => {
